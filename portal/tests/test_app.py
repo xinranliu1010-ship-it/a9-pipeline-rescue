@@ -21,6 +21,14 @@ def test_healthz_is_ok():
     assert r.get_json()["status"] == "ok"
 
 
+def test_health_alias_is_ok():
+    # /healthz is unreachable through *.run.app (Google Front End intercepts it), so the
+    # deployed smoke tests probe /health. Same handler, so cover both paths.
+    r = client().get("/health")
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "ok"
+
+
 def test_home_requires_login():
     r = client().get("/")
     assert r.status_code == 302 and "/login" in r.headers["Location"]
