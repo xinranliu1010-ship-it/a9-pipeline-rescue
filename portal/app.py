@@ -112,6 +112,7 @@ def logout():
     return redirect(url_for("login"))
 
 @app.route("/healthz")
+@app.route("/health")   # /healthz is swallowed by Google Front End on *.run.app; /health is the reachable alias
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
 
