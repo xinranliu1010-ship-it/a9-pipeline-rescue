@@ -17,7 +17,7 @@ on:
   workflow_dispatch:          # the "Run workflow" button, for re-running a deploy on purpose
 
 permissions:
-  contents: read
+  contents: write          # the Release job creates a tag + release with ${{ github.token }}
   id-token: write           # WIF: let the runner mint the OIDC token google-github-actions/auth exchanges
   pull-requests: read
 
