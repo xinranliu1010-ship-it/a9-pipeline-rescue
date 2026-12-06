@@ -1,0 +1,28 @@
+# Final green run 47702503121 - all six stages, prod approved by a human
+
+## Job timings (note the 4m24s gap before Deploy prod: that is the approval wait)
+success  Lint  2026-12-06T21:13:15Z -> 2026-12-06T21:13:21Z
+success  Test  2026-12-06T21:13:23Z -> 2026-12-06T21:13:33Z
+success  Build  2026-12-06T21:13:35Z -> 2026-12-06T21:14:08Z
+success  Deploy dev  2026-12-06T21:14:10Z -> 2026-12-06T21:14:40Z
+success  Deploy prod (needs approval)  2026-12-06T21:19:04Z -> 2026-12-06T21:19:29Z
+success  Release  2026-12-06T21:19:31Z -> 2026-12-06T21:19:37Z
+
+## The approval itself
+environment=prod sha=0b0e1ac created=2026-12-06T21:14:41Z
+environment=prod sha=1f805bb created=2026-12-06T21:11:49Z
+
+## Environments (the stray unprotected 'production' is gone)
+dev  rules=[]
+prod  rules=[required_reviewers]
+
+## Prod revision -> commit (Part 4 trace)
+a9-xinranliu1010-ship-portal-prod-00002-kk6	0b0e1ac	47702503121	prod	us-central1-docker.pkg.dev/xinran6-cnde-sakila/lab9/a9-xinranliu1010-ship-portal@sha256:967e6292cf34a8f1215e3d73cef7c7b8b73f3949ac2b5794b6054a867015fa8e
+
+## Prod /health
+{"host":"localhost","status":"ok","target":"prod"}
+
+
+## Release
+v0.2.17  2026-12-06T21:19:34Z
+https://github.com/xinranliu1010-ship-it/a9-pipeline-rescue/releases/tag/v0.2.17
