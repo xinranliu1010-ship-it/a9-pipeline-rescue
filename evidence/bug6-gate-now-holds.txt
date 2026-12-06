@@ -1,0 +1,14 @@
+# Bug 6 fix verified - the prod gate now holds (run 47702201198)
+
+## pending_deployments (non-empty = the run is waiting on a human)
+environment=prod
+wait_timer=0
+required_reviewers=xinranliu1010-ship-it
+current_user_can_approve=true
+
+## job states while waiting
+completed/success  Lint
+completed/success  Test
+completed/success  Build
+completed/success  Deploy dev
+waiting/  Deploy prod (needs approval)
