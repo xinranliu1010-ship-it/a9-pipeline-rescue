@@ -1,0 +1,19 @@
+# Bug 6 evidence - prod deployed with no approval (run 47701595585)
+
+## gh run view 47701595585
+success  Lint  started=2026-12-06T21:04:46Z completed=2026-12-06T21:04:55Z
+success  Test  started=2026-12-06T21:04:57Z completed=2026-12-06T21:05:05Z
+success  Build  started=2026-12-06T21:05:07Z completed=2026-12-06T21:05:45Z
+success  Deploy dev  started=2026-12-06T21:05:47Z completed=2026-12-06T21:06:20Z
+success  Deploy prod (needs approval)  started=2026-12-06T21:06:22Z completed=2026-12-06T21:06:52Z
+failure  Release  started=2026-12-06T21:06:55Z completed=2026-12-06T21:07:00Z
+
+## pending_deployments (empty = nobody was asked)
+[]
+## environments at the time
+dev  rules=[]  created=2026-12-06T20:37:02Z
+prod  rules=[required_reviewers]  created=2026-12-06T20:37:03Z
+production  rules=[]  created=2026-12-06T21:06:20Z
+
+## deployments to the auto-created production environment
+env=production created=2026-12-06T21:06:20Z sha=9099444ca3a001b5812f331c2b4496380ca265af
