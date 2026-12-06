@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write           # WIF: let the runner mint the OIDC token google-github-actions/auth exchanges
   pull-requests: read
 
 concurrency:
